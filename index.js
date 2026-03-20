@@ -1,13 +1,12 @@
 /**
  * @typedef Item
- * @property {number} id - this item's ID
- * @property {string} name - name of this item
- * @property {number} price - price of this item
- * @property {string} category - the food group this item belongs to
- * @property {number} quantity - number of this item in inventory
+ * @property {number} id
+ * @property {string} name
+ * @property {number} price
+ * @property {string} category
+ * @property {number} quantity
  */
 
-/** @type {Item[]} */
 const inventory = [
   { id: 1, name: "apple", price: 1.75, category: "fruit", quantity: 100 },
   { id: 2, name: "banana", price: 0.25, category: "fruit", quantity: 137 },
@@ -19,68 +18,64 @@ const inventory = [
   { id: 8, name: "sourdough", price: 5.5, category: "grains", quantity: 81 },
 ];
 
-// === Complete the functions below! ===
-
 /**
- * Prints out the name of each item in the given array.
- * @param {Item[]} items - array of items
+ * Prints out the name of each item
  */
 function logNames(items) {
-  // TODO: use `forEach`
+  items.forEach((item) => {
+    console.log(item.name);
+  });
 }
 
 /**
- * @param {Item[]} items - array of items
- * @returns {string[]} an array of item names in all uppercase
+ * Returns uppercase names
  */
 function getUppercaseNames(items) {
-  // TODO: use `map`
+  return items.map((item) => item.name.toUpperCase());
 }
 
 /**
- * @param {Item[]} items - array of items
- * @param {number} id - id of the item to find
- * @returns {Item} - the item in `items` with the given `id`
+ * Find item by ID
  */
 function getItemById(items, id) {
-  // TODO: use `find`
+  return items.find((item) => item.id === id);
 }
 
 /**
- * @param {Item[]} items - array of items
- * @param {string} name - name of the item to find
- * @returns {number} the price of the item named `name` if found
+ * Find price by item name
  */
 function getItemPriceByName(items, name) {
-  // TODO: use a loop!
+  for (let item of items) {
+    if (item.name === name) {
+      return item.price;
+    }
+  }
 }
 
 /**
- * @param {Item[]} items - array of items
- * @param {string} category
- * @returns {Item[]} array of items that belong to the given `category`
+ * Filter items by category
  */
 function getItemsByCategory(items, category) {
-  // TODO: use `filter`
+  return items.filter((item) => item.category === category);
 }
 
 /**
- * @param {Item[]} items - array of items
- * @returns {number} the total quantity of all items
+ * Count total quantity
  */
 function countItems(items) {
-  // TODO: use `reduce`
+  return items.reduce((total, item) => total + item.quantity, 0);
 }
 
 /**
- * @param {Item[]} items - array of items
- * @returns {number} the cost of all given items
+ * Get total price of all inventory
  */
 function getTotalPrice(items) {
-  // TODO: use `reduce`
+  return items.reduce((total, item) => {
+    return total + item.price * item.quantity;
+  }, 0);
 }
 
-// === READ BUT DO NOT CHANGE THE CODE BELOW ===
+// === DO NOT CHANGE BELOW ===
 
 console.log("Welcome! We carry the following items:");
 logNames(inventory);
